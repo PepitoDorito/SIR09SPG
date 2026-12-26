@@ -1,0 +1,724 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API do UniHub",
+    "version": "1.0.0",
+    "description": "Eventos da comunidade académica."
+  },
+  "paths": {
+    "/api/estado": {
+      "get": {
+        "summary": "Verifica se a API está a responder",
+        "responses": {
+          "200": {
+            "description": "A API está ativa"
+          }
+        }
+      }
+    },
+    "/api/eventos": {
+      "get": {
+        "summary": "Lista eventos, com filtros opcionais",
+        "tags": [
+          "Eventos"
+        ],
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "academico",
+                "cultural",
+                "desporto",
+                "social",
+                "noite"
+              ]
+            }
+          },
+          {
+            "name": "local",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "de",
+            "in": "query",
+            "description": "Data inicial (AAAA-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "ate",
+            "in": "query",
+            "description": "Data final, incluída (AAAA-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "ordenar",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "data",
+                "popularidade"
+              ],
+              "default": "data"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de eventos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Evento"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro inválido"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cria um evento (organizador validado)",
+        "tags": [
+          "Eventos"
+        ],
+        "responses": {
+          "201": {
+            "description": "Evento criado"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovoEvento"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/eventos/{id}": {
+      "get": {
+        "summary": "Detalhe de um evento",
+        "tags": [
+          "Eventos"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "O evento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evento"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Id inválido"
+          },
+          "404": {
+            "description": "Evento não encontrado"
+          }
+        }
+      },
+      "put": {
+        "summary": "Edita um evento (dono ou admin)",
+        "tags": [
+          "Eventos"
+        ],
+        "responses": {
+          "200": {
+            "description": "Evento alterado"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovoEvento"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Apaga um evento (dono ou admin)",
+        "tags": [
+          "Eventos"
+        ],
+        "responses": {
+          "204": {
+            "description": "Apagado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/auth/registar": {
+      "post": {
+        "summary": "Cria uma conta",
+        "tags": [
+          "Contas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Conta criada, com token"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "409": {
+            "description": "Email já usado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nome",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "querOrganizar": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/entrar": {
+      "post": {
+        "summary": "Inicia sessão",
+        "tags": [
+          "Contas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Token e utilizador"
+          },
+          "400": {
+            "description": "Campos em falta"
+          },
+          "401": {
+            "description": "Email ou password errados"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/eu": {
+      "get": {
+        "summary": "Dados da conta com sessão iniciada",
+        "tags": [
+          "Contas"
+        ],
+        "responses": {
+          "200": {
+            "description": "O utilizador"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/eventos/{id}/participacao": {
+      "get": {
+        "summary": "Diz se tenho interesse e se estou inscrito",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/eventos/{id}/interesse": {
+      "post": {
+        "summary": "Marca interesse",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "200": {
+            "description": "Total atualizado"
+          },
+          "400": {
+            "description": "Evento já passou"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Retira o interesse",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "200": {
+            "description": "Total atualizado"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/eventos/{id}/inscricao": {
+      "post": {
+        "summary": "Inscreve-me no evento",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "201": {
+            "description": "Inscrito"
+          },
+          "400": {
+            "description": "Sem inscrição ou já passou"
+          },
+          "409": {
+            "description": "Já inscrito"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Cancela a inscrição",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelada"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/eventos/{id}/inscricoes": {
+      "get": {
+        "summary": "Lista os inscritos (dono ou admin)",
+        "tags": [
+          "Participação"
+        ],
+        "responses": {
+          "200": {
+            "description": "Nome e email de cada inscrito"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/organizadores-pendentes": {
+      "get": {
+        "summary": "Organizadores por validar",
+        "tags": [
+          "Administração"
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ]
+      }
+    },
+    "/api/admin/organizadores/{id}/validar": {
+      "put": {
+        "summary": "Valida um organizador",
+        "tags": [
+          "Administração"
+        ],
+        "responses": {
+          "200": {
+            "description": "Validado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "403": {
+            "description": "Sem permissão"
+          },
+          "401": {
+            "description": "Sem sessão iniciada"
+          }
+        },
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Evento": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "categoria": {
+            "type": "string"
+          },
+          "local": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "preco": {
+            "type": "number"
+          },
+          "cartaz": {
+            "type": "string"
+          },
+          "requerInscricao": {
+            "type": "boolean"
+          },
+          "totalInteressados": {
+            "type": "integer"
+          },
+          "organizador": {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string"
+              },
+              "nome": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "NovoEvento": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "descricao",
+          "categoria",
+          "local",
+          "dataInicio"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "categoria": {
+            "type": "string"
+          },
+          "local": {
+            "type": "string"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "preco": {
+            "type": "number"
+          },
+          "cartaz": {
+            "type": "string"
+          },
+          "requerInscricao": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "token": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
