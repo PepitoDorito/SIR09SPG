@@ -104,6 +104,10 @@ input, select, textarea {
 .dia { display: flex; flex-direction: column; align-items: center; padding: 8px 0; min-width: 0; font-size: 0.8rem; }
 .dia strong { font-size: 1.2rem; }
 .dia[aria-pressed='true'] { background: var(--azul); border-color: var(--azul); color: white; }
+.bolas { display: flex; gap: 4px; height: 8px; margin-top: 4px; }
+.bolas i { width: 8px; height: 8px; border-radius: 50%; }
+.dia[aria-pressed='true'] .bolas i { background: white; }
+.escondido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .seta { flex: none; width: 36px; min-height: 44px; font-size: 1.4rem; }
 .seta:disabled { opacity: 0.4; cursor: default; }
 .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 12px; align-items: end; margin-bottom: 20px; }
