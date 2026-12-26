@@ -5,7 +5,7 @@ const CATEGORIAS = {
   cultural: 'Cultural',
   desporto: 'Desporto',
   social: 'Social',
-  noite: 'Noite',
+  noite: 'Noturno',
 };
 
 // ---------- Sessão ----------
