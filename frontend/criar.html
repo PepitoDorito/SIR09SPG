@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniHub - Criar evento</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="cabecalho"></header>
+  <main>
+    <form id="form-evento" class="caixa estreita">
+      <h1 id="titulo-pagina">Criar evento</h1>
+      <label>Título <input name="titulo" maxlength="120" required></label>
+      <label>Descrição <textarea name="descricao" rows="5" maxlength="2000" required></textarea></label>
+      <label>Categoria <select name="categoria" id="campo-categoria" required><option value="">Escolhe uma</option></select></label>
+      <label>Local <input name="local" maxlength="120" required></label>
+      <label>Início <input type="datetime-local" name="dataInicio" required></label>
+      <label>Fim (opcional) <input type="datetime-local" name="dataFim"></label>
+      <label>Preço em euros (0 = grátis) <input type="number" name="preco" min="0" step="0.01" value="0" required></label>
+      <label>Endereço da imagem do cartaz (opcional) <input type="url" name="cartaz" placeholder="https://..."></label>
+      <label class="opcao"><input type="checkbox" name="requerInscricao"> É preciso inscrição</label>
+      <p class="erro" role="alert"></p>
+      <button class="botao">Guardar evento</button>
+    </form>
+  </main>
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/criar.js"></script>
+</body>
+</html>

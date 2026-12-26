@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniHub - Entrar</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="cabecalho"></header>
+  <main>
+    <div class="duas-colunas">
+      <form id="form-entrar" class="caixa">
+        <h1>Entrar</h1>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="erro" role="alert"></p>
+        <button class="botao">Entrar</button>
+      </form>
+
+      <form id="form-registar" class="caixa">
+        <h2>Criar conta</h2>
+        <label>Nome <input name="nome" autocomplete="name" maxlength="80" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+          <small>Pelo menos 8 caracteres.</small></label>
+        <label class="opcao"><input type="checkbox" name="querOrganizar"> Quero publicar eventos (a administração tem de validar a conta)</label>
+        <p class="erro" role="alert"></p>
+        <button class="botao">Criar conta</button>
+      </form>
+    </div>
+  </main>
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/entrar.js"></script>
+</body>
+</html>
