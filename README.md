@@ -3,12 +3,12 @@
 Aplicação web que junta num só sítio os eventos da comunidade académica.
 Projeto final de SIR 2026/2027, grupo G09: Pedro Araújo (representante), Guilherme Maciel e Simão Figueiredo.
 
-- **Protótipo:** (a preencher depois do deploy)
+- **Protótipo:** https://unihub-7yff.onrender.com
 - **Documentação da API:** `/api-docs`, no mesmo endereço
 
 ## O que já faz
 
-- Lista de eventos com calendário da semana e filtros por categoria e local, por data ou popularidade
+- Lista de eventos com calendário da semana (os dias com eventos têm uma bola) e filtros por categoria e local, por data ou popularidade
 - Página de cada evento, com data, local, preço e organização
 - Contas com três papéis: estudante, organizador e administração
 - Marcar e retirar interesse, com o contador a mudar ao vivo (Socket.IO)
