@@ -1,0 +1,19 @@
+# Configuração do deploy no Render (New > Blueprint)
+services:
+  - type: web
+    name: unihub
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix backend
+    startCommand: node backend/server.js
+    healthCheckPath: /api/estado
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CRIAR_DADOS_DEMO
+        value: "true"
+      # O Render pede este valor. Nunca o escrever aqui.
+      - key: MONGODB_URI
+        sync: false
