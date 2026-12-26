@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniHub - Eventos</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="cabecalho"></header>
+  <main>
+    <h1>O que se passa na universidade</h1>
+    <p class="subtitulo">Eventos de todas as escolas, num só sítio.</p>
+
+    <section aria-label="Calendário da semana" class="semana">
+      <button type="button" id="semana-anterior" class="seta" aria-label="Semana anterior">&lsaquo;</button>
+      <div id="dias" class="dias"></div>
+      <button type="button" id="semana-seguinte" class="seta" aria-label="Semana seguinte">&rsaquo;</button>
+    </section>
+
+    <form id="filtros" class="filtros">
+      <label>Categoria
+        <select name="categoria" id="filtro-categoria"><option value="">Todas</option></select>
+      </label>
+      <label>Local
+        <input type="search" name="local" placeholder="Ex.: ESTG">
+      </label>
+      <label>Ordenar por
+        <select name="ordenar">
+          <option value="data">Data</option>
+          <option value="popularidade">Popularidade</option>
+        </select>
+      </label>
+      <button type="reset" class="botao secundario">Limpar filtros</button>
+    </form>
+
+    <p id="resumo" class="resumo" aria-live="polite">A carregar eventos...</p>
+    <div id="lista" class="lista"></div>
+  </main>
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>
